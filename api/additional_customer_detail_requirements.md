@@ -21,6 +21,30 @@ This document lists each one, what the app shows with it, and the endpoint it ne
 - `Idempotency-Key` on every write
 - `version` on records
 
+## Status on staging (31 December 2026)
+
+Tested on `https://larav.ethicfin.com/api/v1/` with a signed-in staging account, using the customer P-00002 RIya (`b187529a-f719-4448-b873-b3ac87efe6cc`). The published contract (`/api/docs/openapi.yaml`) was also checked: since the last review it gained only `Invoices`, `Invoices/{id}`, `Invoices/FormOptions` and `Files/CompanyLogo/{company}`.
+
+**None of the endpoints in this document are live yet.**
+
+| Endpoint (this document) | Section | Staging answer |
+|---|---|---|
+| `GET Statements?party=customer&id=…` | 1 | 404 Not found |
+| `GET Statements/File?party=customer&id=…&format=pdf` | 1 | 404 Not found |
+| `GET Customers/{id}/Invoices` | 2 | 404 Not found |
+| `GET Customers/{id}/Open` | 3 | 404 Not found |
+| `POST Customers/CloseInvoices` | 3 | 404 Not found |
+| `POST Customers/CloseOpeningBalance` | 3 | 404 Not found |
+| New fields on `GET Customers` rows (`sales`, `paid`, `pending`, `branch`, `flags`) | 4 | Missing: rows still carry only `id, code, name, nameAlt, type, country, vat, phone, email, invoices, balances {currency, amount}, alsoOtherRole, actions` |
+| New fields on `GET Customers/{id}` (opening balance, billing/shipping, location, category, tax, branch, second language) | 5 | Missing: the record has the same fields as before |
+| New fields taken by `POST Customers/Save` | 5 | Not tested (it needs a test customer created and deleted); not in the contract |
+| `GET Customers/Export` | 6 | 404 Not found |
+| `GET Customers/{id}/Aging` | 7 | 404 Not found |
+
+Other names tried in case the endpoints were built under a different path, all 404 Not found: `Customers/{id}/Statement`, `Customers/{id}/Ledger`, `Statement?party=customer&id=…`, `Reports/Customers`, `Reports/Customers/{id}`, `Receipts?customer=…`.
+
+**Live but not yet usable for the customer page:** `GET Invoices` works, but it has no customer filter. `Invoices?customer=<id>` returns every invoice, and so does a made-up customer id, so the parameter is ignored. Section 2 could be served by `GET Invoices` instead of `GET Customers/{id}/Invoices` if it takes a `customer` (customer id) parameter and applies it, with `totals` for that customer only.
+
 ## Priority
 
 1. **Customer statement** (sample data today).

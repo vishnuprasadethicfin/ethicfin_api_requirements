@@ -23,6 +23,29 @@ This document lists each one, what the app shows with it, and the endpoint it ne
 
 A vendor's balance is below zero while you owe them (staging: john, SAR −475). The app shows it as "to pay 475". The endpoints below keep the server's sign.
 
+## Status on staging (31 December 2026)
+
+Tested on `https://larav.ethicfin.com/api/v1/` with a signed-in staging account, using the vendor P-00001 john (`2433d68f-b17b-4972-a246-05160ba8bdbb`). The published contract (`/api/docs/openapi.yaml`) was also checked: since the last review it gained only `Invoices`, `Invoices/{id}`, `Invoices/FormOptions` and `Files/CompanyLogo/{company}`, none of them for vendors.
+
+**None of the endpoints in this document are live yet.**
+
+| Endpoint (this document) | Section | Staging answer |
+|---|---|---|
+| `GET Statements?party=vendor&id=…` | 1 | 404 Not found |
+| `GET Statements/File?party=vendor&id=…&format=pdf` | 1 | 404 Not found |
+| `GET Vendors/{id}/Documents` | 2 | 404 Not found |
+| `summary` on `GET Vendors/{id}` (opening, pending, orders, purchases) | 2 | Missing: the record has the same fields as before |
+| `GET Vendors/{id}/Open` | 3 | 404 Not found |
+| `POST Vendors/CloseInvoices` | 3 | 404 Not found |
+| New fields on `GET Vendors` rows (`purchases`, `paid`, `pending`, `branch`, `addedBy`, `flags`, and `version` for quick edit) | 4 | Missing: rows still carry only `id, code, name, nameAlt, type, country, vat, phone, email, invoices, balances {currency, amount}, alsoOtherRole, actions` |
+| New fields taken by `POST Vendors/Save` (opening balance, GSTIN, state code, second phone, branch, location, Arabic registration and contact) | 5 | Not tested (it needs a test vendor created and deleted); not in the contract |
+| `GET Vendors/Export` | 6 | 404 Not found |
+| `GET Vendors/{id}/Cheques` | 7 | 404 Not found |
+
+Other names tried in case the endpoints were built under a different path, all 404 Not found: `Vendors/{id}/Statement`, `Vendors/{id}/Ledger`, `Ledger?party=vendor&id=…`, `Reports/Vendors`, `Purchases?vendor=…`.
+
+There is no Purchases or Payments API on staging yet, so section 2's purchases and payments cannot come from those modules either.
+
 ## Priority
 
 1. **Vendor ledger statement** (sample data today).
