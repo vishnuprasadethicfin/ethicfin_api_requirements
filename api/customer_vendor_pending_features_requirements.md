@@ -201,6 +201,8 @@ Only documents with `balance > 0` and money with `unallocated > 0` are listed.
 
 ## 5. New payment (customer receipt, vendor payment)
 
+> **Update (1 January 2027):** the full Receipts and Payments modules (lists, pages, form options, save and vouchers) are now in `receipt_payment_requirements.md`. That document replaces this section, and the field names stay the same.
+
 **Where:**
 - the customer page and vendor page quick actions
 - the "Customer created" and "Vendor created" pages

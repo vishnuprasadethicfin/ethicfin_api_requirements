@@ -20,5 +20,10 @@ API contract for the EthicFin Pro mobile app (Flutter). Every endpoint, request 
 | [17_statements.md](17_statements.md) | Customer statements, vendor ledgers |
 | [18_reports.md](18_reports.md) | Reports and report documents |
 | [endpoints.md](endpoints.md) | All endpoints in one table |
+| [customer_vendor_pending_features_requirements.md](customer_vendor_pending_features_requirements.md) | Customer and vendor features waiting for the API |
+| [purchase_invoice_requirements.md](purchase_invoice_requirements.md) | Purchase invoices (replaces the purchase part of `15_purchases.md`) |
+| [receipt_payment_requirements.md](receipt_payment_requirements.md) | Receipts and payments: lists, pages, forms, save, vouchers |
+| [report_requirements.md](report_requirements.md) | The six reports, report documents and export (replaces `18_reports.md`) |
+| [api_delivery_status.md](api_delivery_status.md) | What is live, what the app is waiting for |
 
 The same content is in `documentation/documentation.pdf`.

@@ -2,13 +2,13 @@
 
 Which of the requested endpoints are live on staging and connected in the mobile app, which are live but waiting for a final check, and what the app still needs from the backend.
 
-Checked against `openapi.yaml` and staging on 1 January 2027. Sources: `customer_vendor_pending_features_requirements.md`, `14_invoices.md`, `purchase_invoice_requirements.md`.
+Checked against `openapi.yaml` and staging on 1 January 2027. Sources: `customer_vendor_pending_features_requirements.md`, `14_invoices.md`, `purchase_invoice_requirements.md`, `receipt_payment_requirements.md`, `report_requirements.md`.
 
 | Status | Meaning | Count |
 |---|---|---|
 | **Done** | Live on staging and used by the app | 24 endpoints |
 | **App ready** | Live; the app screen is built and switched on after a staging check | 2 items |
-| **Needed** | Not in the contract; staging answers 404 | 6 items |
+| **Needed** | Not in the contract; staging answers 404 | 8 items |
 | **Later** | Not in this sprint | 1 item |
 
 ## Sales invoices
@@ -46,6 +46,14 @@ The 13 items in `customer_vendor_pending_features_requirements.md`.
 | 12 | Export list | `GET Customers/Export`, `GET Vendors/Export` | Done | Excel comes from the server; the PDF is made on the phone from the list |
 | 13 | Import vendors | `POST Vendors/Import`, `GET Vendors/Import/Template` | Needed | Not in the contract; staging answers 404 |
 
+## Receipts, payments and reports
+
+| Feature | Requirement doc | Status | Note |
+|---|---|---|---|
+| Receipts: list, page, New receipt, voucher | `receipt_payment_requirements.md` | Needed | Not in the contract; `Receipts/Save` and `Receipts/FormOptions` answer 404. The app runs on sample data and keeps saved receipts on the phone |
+| Payments: list, page, New payment, voucher | `receipt_payment_requirements.md` | Needed | The same; `Payments/Save` and `Payments/FormOptions` answer 404 |
+| Reports: Date Range, Sales, Purchase, Daily, Customer, Vendor | `report_requirements.md` | Needed | No `Reports/*` endpoint in the contract. The app runs on sample data |
+
 ## Also connected
 
 | Feature | Endpoints | Status |
@@ -56,12 +64,13 @@ The 13 items in `customer_vendor_pending_features_requirements.md`.
 
 In priority order for the app.
 
-1. **Receipts and payments:** `POST Receipts/Save`, `POST Payments/Save`, and either `GET Receipts/FormOptions` / `GET Payments/FormOptions` or the accounts in `Masters/Dropdowns` (section 5).
+1. **Receipts and payments:** the full modules in `receipt_payment_requirements.md`: `GET Receipts`, `GET Receipts/{id}`, `GET Receipts/FormOptions`, `POST Receipts/Save`, the same four for `Payments`, `GET Masters/Vendors/Search`, the voucher PDFs and the list exports (11 sections).
 2. **Import vendors:** `POST Vendors/Import` and `GET Vendors/Import/Template` (section 13).
 3. **Vendor summary:** the `summary` block on `GET Vendors/{id}` (section 9).
 4. **List branch filter:** `branch` on `GET Customers` and `GET Vendors` (section 10).
 5. **Remaining form fields (section 11):** `location`, `branch`, `shipTo`, `category`, `tax`, `secondLanguage`, `gstin`, `stateCode`, `secondPhone`, `alt.code` / `alt.cr` / `alt.vat` / `alt.stateCode`, and `address.alt.building` / `.postal` / `.state`.
-6. **Purchase invoices:** the 12 endpoints in `purchase_invoice_requirements.md` (`Purchases`, `Purchases/FormOptions`, `Purchases/Save` and the rest). None is in the contract yet.
+6. **Reports:** the six reports in `report_requirements.md`: `GET Reports/Options`, `Reports/DateRange`, `Reports/Sales`, `Reports/Purchase`, `Reports/Daily`, `Reports/Customers`, `Reports/Vendors`, the return and credit note pages, their PDFs and `GET Reports/Export`. None is in the contract yet.
+7. **Purchase invoices:** the 12 endpoints in `purchase_invoice_requirements.md` (`Purchases`, `Purchases/FormOptions`, `Purchases/Save` and the rest). None is in the contract yet.
 
 ZATCA clearance (`POST Invoices/ZatcaClear`) is not needed in this sprint.
 
