@@ -55,8 +55,9 @@ The same rules as the sales invoice endpoints:
 | 10 | Purchase PDF | Print, Download, Share | `GET Documents/purchase/{id}/File` |
 | 11 | Delete | Purchase page › Delete | `POST Purchases/Delete` |
 | 12 | Clone | Purchase page › Clone | `POST Purchases/Clone` |
+| 13 | Print a vendor's invoices one by one | Vendor page › Print invoices | `GET Vendors/{id}/Documents?kind=purchases`, `GET Documents/purchase/Templates`, `GET Documents/purchase/{id}/File` |
 
-Suggested order: 1, 2, 3, 4, 5, 6, 10, 11, 9, 7, 8, 12.
+Suggested order: 1, 2, 3, 4, 5, 6, 10, 13, 11, 9, 7, 8, 12.
 
 ---
 
@@ -272,6 +273,70 @@ Refused (`422`) for a posted purchase that has payments, unless the company allo
 
 As `Invoices/Clone`: body `{ purchaseId }`; nothing is saved. Answers the `Purchases/Save` map with today's date, no payments, no bill number and no files.
 
+## 13. Print a vendor's invoices one by one
+
+**Where:** Vendor page › Print invoices.
+
+**Today:** Print invoices asks for a period and opens one PDF of all the vendor's purchases in it (`GET Vendors/{id}/Documents/File?kind=purchases`). The person cannot pick one invoice or choose how it looks.
+
+**What the app will do:** Print invoices opens the vendor's purchase invoices as a list. The person opens one invoice and prints, downloads or shares it with a print template. The period PDF stays as a "Print all" option.
+
+The app will build the screen after these endpoints are agreed, so please answer the questions below before building.
+
+### 13.1 The list: `GET Vendors/{id}/Documents?kind=purchases`
+
+This endpoint is on staging already. Please add to it:
+
+| Query | Meaning |
+|---|---|
+| `search` | our document number or the vendor's bill number |
+| `status` | `all`, `notPaid`, `partPaid`, `paid`, `overdue` |
+
+| New field on each row | Meaning |
+|---|---|
+| `lineCount` | how many lines the invoice has |
+| `hasFiles` | the invoice has an attached bill |
+| `actions` | includes `print` when the person may print this invoice |
+
+**Acceptance:**
+- A row's `id` is the purchase id that `GET Documents/purchase/{id}/File` (section 10) and `GET Purchases/{id}` (section 2) accept.
+- Only posted purchases appear when `kind=purchases`; drafts are left out.
+- Sorted by invoice date, newest first, with the same `page`, `pageSize`, `total`, `hasMore` and `totals` as today.
+
+*Alternative:* `GET Purchases?vendorId=<id>` (section 1) gives the same list. The app would use it once section 1 is live. Please tell us which one you prefer, so the app builds on one only.
+
+### 13.2 Print templates: `GET Documents/purchase/Templates`
+
+The print templates the company has set up for purchase invoices, as the web's print options.
+
+```json
+[
+  { "id": "a1f0c9e2-3b4d-4e5f-8a6b-7c8d9e0f1a2b", "name": "Standard A4", "paper": "A4", "isDefault": true },
+  { "id": "b2e1d0f3-4c5e-4f6a-9b7c-8d9e0f1a2b3c", "name": "Thermal 80 mm", "paper": "80mm", "isDefault": false }
+]
+```
+
+- `paper`: `A4`, `A5` or `80mm`.
+- Exactly one template is `isDefault`.
+- An empty list means the company has one layout only; the app then shows no template choice.
+
+### 13.3 One invoice's PDF: `GET Documents/purchase/{id}/File`
+
+As section 10, with one more query:
+
+| Query | Meaning |
+|---|---|
+| `template` | a template id from 13.2; empty uses the default template |
+| `lang` | `en`, `ar`, `ur`, `hi`, `ms` |
+
+Answers `{ url, fileName, expiresAt }`.
+
+**Acceptance:**
+- The PDF matches the web's printed purchase invoice for the same template and language.
+- An unknown `template` answers `400` with field `template`.
+- A purchase of another vendor or company answers `404`.
+- `403` when the row's `actions` has no `print`.
+
 ---
 
 ## Out of scope for this document
@@ -287,3 +352,6 @@ As `Invoices/Clone`: body `{ purchaseId }`; nothing is saved. Answers the `Purch
 3. **Files:** is `Files/Upload` (S28-T07) planned, and will the same upload serve the profile photo?
 4. **Permissions:** which `actions` names guard pay, settle, customs, delete and clone?
 5. **Dates:** can you give us a target date for each section, so the app can switch each feature on as it goes live?
+6. **Vendor invoice list (section 13):** should the list come from `Vendors/{id}/Documents?kind=purchases` (live today) or from `Purchases?vendorId=` (section 1)?
+7. **Print templates (section 13):** does the web have more than one purchase invoice template per company? If not, we drop 13.2 and the `template` query.
+8. **Sales invoices:** should the same template choice come to `Documents/sale/{id}/File`, so a customer's invoices can print the same way later?

@@ -58,7 +58,7 @@ The 13 items in `customer_vendor_pending_features_requirements.md`.
 
 | Feature | Endpoints | Status |
 |---|---|---|
-| Profile picture from the company logo | `photoUrl` on `GET Auth/Profile`, `GET Files/CompanyLogo/{company}` | Done |
+| Company logo | `photoUrl` on `GET Auth/Profile`, `GET Files/CompanyLogo/{company}` | Done |
 
 ## Still needed from the backend
 
@@ -70,7 +70,7 @@ In priority order for the app.
 4. **List branch filter:** `branch` on `GET Customers` and `GET Vendors` (section 10).
 5. **Remaining form fields (section 11):** `location`, `branch`, `shipTo`, `category`, `tax`, `secondLanguage`, `gstin`, `stateCode`, `secondPhone`, `alt.code` / `alt.cr` / `alt.vat` / `alt.stateCode`, and `address.alt.building` / `.postal` / `.state`.
 6. **Reports:** the six reports in `report_requirements.md`: `GET Reports/Options`, `Reports/DateRange`, `Reports/Sales`, `Reports/Purchase`, `Reports/Daily`, `Reports/Customers`, `Reports/Vendors`, the return and credit note pages, their PDFs and `GET Reports/Export`. None is in the contract yet.
-7. **Purchase invoices:** the 12 endpoints in `purchase_invoice_requirements.md` (`Purchases`, `Purchases/FormOptions`, `Purchases/Save` and the rest). None is in the contract yet.
+7. **Purchase invoices:** the 12 endpoints in `purchase_invoice_requirements.md` (`Purchases`, `Purchases/FormOptions`, `Purchases/Save` and the rest), plus section 13: the vendor page's Print invoices as a list of invoices, each printed with a template. None is in the contract yet.
 
 ZATCA clearance (`POST Invoices/ZatcaClear`) is not needed in this sprint.
 
